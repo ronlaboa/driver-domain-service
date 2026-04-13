@@ -84,21 +84,6 @@ to delete a driver
 curl -X DELETE http://localhost:3000/api/v1/drivers/SMIT0410JOAB
 ```
 
-## Driving Licence Number Format
-
-Auto-generated licence numbers follow the format: `LLLL DD DD LL LL`
-
-- **LLLL**: First 4 letters of last name (padded with X if needed)
-- **DD**: Month of birth (zero-padded)
-- **DD**: Day of birth (zero-padded)  
-- **LL**: First 2 letters of first names (padded with X if needed)
-- **LL**: Random letters for uniqueness
-
-**Example:** 
-- Name: John Smith
-- DOB: 1990-04-10
-- Generated: `SMIT0410JOAB`
-
 ## Testing
 
 Run the test suite:
