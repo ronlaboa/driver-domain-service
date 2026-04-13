@@ -86,8 +86,8 @@ RSpec.describe 'PUT/PATCH /api/v1/drivers/:driving_licence_number', type: :reque
 
         expect(response).to have_http_status(:unprocessable_content)
         json_response = JSON.parse(response.body)
-        expect(json_response['first_names']).to include('First names are required')
-        expect(json_response['driving_licence_type']).to include('Must be either Full or Provisional')
+        expect(json_response['first_names']).to include('First names must be present')
+        expect(json_response['driving_licence_type']).to include('driving licence type must be full or provisional')
       end
 
       it 'does not update the driver' do
