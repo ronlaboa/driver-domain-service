@@ -6,13 +6,13 @@ RSpec.describe Driver, type: :model do
       it 'is required' do
         driver = build(:driver, first_names: nil)
         expect(driver).not_to be_valid
-        expect(driver.errors[:first_names]).to include('First names are required')
+        expect(driver.errors[:first_names]).to include('First names must be present')
       end
 
       it 'cannot exceed 32 characters' do
         driver = build(:driver, first_names: 'a' * 33)
         expect(driver).not_to be_valid
-        expect(driver.errors[:first_names]).to include('First names cannot exceed 32 characters')
+        expect(driver.errors[:first_names]).to include('First names over 32 characters')
       end
 
       it 'must contain at least one alphabetic character' do
@@ -34,13 +34,13 @@ RSpec.describe Driver, type: :model do
       it 'is required' do
         driver = build(:driver, last_name: nil)
         expect(driver).not_to be_valid
-        expect(driver.errors[:last_name]).to include('Last name is required')
+        expect(driver.errors[:last_name]).to include('Last name must be present')
       end
 
       it 'cannot exceed 32 characters' do
         driver = build(:driver, last_name: 'a' * 33)
         expect(driver).not_to be_valid
-        expect(driver.errors[:last_name]).to include('Last name cannot exceed 32 characters')
+        expect(driver.errors[:last_name]).to include('Last name is over 32 characters')
       end
 
       it 'allows valid names with special characters' do
@@ -53,7 +53,7 @@ RSpec.describe Driver, type: :model do
       it 'is required' do
         driver = build(:driver, date_of_birth: nil)
         expect(driver).not_to be_valid
-        expect(driver.errors[:date_of_birth]).to include('Date of birth is required')
+        expect(driver.errors[:date_of_birth]).to include('Date of birth must be present')
       end
 
       it 'rejects age under 17' do
@@ -78,13 +78,13 @@ RSpec.describe Driver, type: :model do
       it 'is required' do
         driver = build(:driver, driving_licence_type: nil)
         expect(driver).not_to be_valid
-        expect(driver.errors[:driving_licence_type]).to include('Driving licence type is required')
+        expect(driver.errors[:driving_licence_type]).to include('Driving licence type must be present')
       end
 
       it 'must be Full or Provisional' do
         driver = build(:driver, driving_licence_type: 'Invalid')
         expect(driver).not_to be_valid
-        expect(driver.errors[:driving_licence_type]).to include('Must be either Full or Provisional')
+        expect(driver.errors[:driving_licence_type]).to include('driving licence type must be full or provisional')
       end
 
       it 'accepts Full licence' do
